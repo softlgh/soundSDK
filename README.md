@@ -4,6 +4,8 @@
 
 **On-device sound AI SDK for embedded platforms - real-time, fully offline sound event detection (TinyML / edge AI).**
 
+**Online demo:** https://51tage.com/zh/demo?s=gitee
+
 ## Overview
 
 soundSDK is an on-device **sound AI SDK** for embedded platforms. It provides a
@@ -27,7 +29,7 @@ The SDK covers **nine sound detection models**:
 
 - **Offline sound event detection** - all inference runs on-device; no cloud
   dependency, suitable for privacy-sensitive continuous 24/7 monitoring.
-- **TinyML for microcontrollers** - int8 quantized CNN inference; about 570 ms
+- **TinyML for microcontrollers** - int8 quantized CNN inference; about 50 ms
   per 1-second audio frame on ESP32-S3 (single core).
 - **Real-time alarm events** - per-frame probability converted into onset/offset
   events by a configurable alarm strategy.
