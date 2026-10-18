@@ -1,30 +1,58 @@
 # soundSDK
 
+**[中文版](README_zh-CN.md) | English**
+
 **On-device sound AI SDK for embedded platforms.**
 
-## About
+## Overview
 
-soundSDK brings a unified audio-to-event pipeline to embedded platforms: audio
-capture, feature extraction, quantized model inference and alarm logic — fully
-offline, real-time, on low-power hardware.
+soundSDK provides a unified audio-to-event pipeline for embedded platforms:
+audio capture, feature extraction, quantized model inference and event/alarm
+logic. The complete pipeline runs fully offline on low-power hardware and is
+designed for continuous 24/7 operation.
 
-The SDK covers **nine sound detection models**:
+## Goals
 
-| Model | Detects |
-|---|---|
-| cryDetect | infant crying |
-| snoreDetect | snoring |
-| barkDetect | dog barking |
-| catDetect | cat meowing |
-| glassDetect | glass breaking |
-| alarmDetect | alarm sounds |
-| screamDetect | human screaming |
-| knockDetect | knocking |
-| gunshotDetect | gunshots |
+- **Nine sound detection models** sharing one inference and alarm framework.
+- **Multiple embedded platforms** behind a common interface — platform-specific
+  audio capture and inference backends, identical business logic.
+- **Real-time, fully offline** — no cloud dependency, bounded latency and
+  compute.
+- **Uniform API** — applications port between platforms without changing
+  detection, alarm or event handling code.
 
-**Platforms:** ESP32-S3, Hisilicon Hi3519, Ingenic T33 and further embedded
-targets — platform-specific audio capture and inference backends behind a common
-interface, one detection/alarm framework shared by all models.
+## Models
+
+| Model | Detects | Positive label |
+|---|---|---|
+| cryDetect | infant crying | cry |
+| snoreDetect | snoring | snoring |
+| barkDetect | dog barking | barking |
+| catDetect | cat meowing | cat |
+| glassDetect | glass breaking | glass_break |
+| alarmDetect | alarm sounds | alarm |
+| screamDetect | human screaming | scream |
+| knockDetect | knocking | knock |
+| gunshotDetect | gunshots | gunshot |
+
+## Platforms
+
+- ESP32-S3 (ESP-IDF v5.3)
+- Hisilicon Hi3519 (cross-compiled Linux)
+- Ingenic T33 (cross-compiled Linux)
+- Further embedded targets in progress
+
+## Pipeline
+
+```
+microphone / audio file
+  → capture (16 kHz mono, 16-bit)
+  → ring buffer (10 s) → sliding window (5 s)
+  → mel spectrogram (225 × 225)
+  → int8 quantized CNN inference
+  → per-frame probability
+  → alarm strategy (onset / offset events)
+```
 
 ## Repository layout
 
@@ -75,6 +103,11 @@ _idf.bat -p COM4 flash
 - Live microphone mode (default entry): prints `CRY START` / `CRY END` events
   when crying is detected.
 - WAV file mode: `main.c` is a file-input demo.
+
+## Contact
+
+- WeChat: **softlgh**
+- Email: **3116009971@qq.com**
 
 ## Third-party components
 
