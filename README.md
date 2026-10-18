@@ -37,10 +37,16 @@ designed for continuous 24/7 operation.
 
 ## Platforms
 
-- ESP32-S3 (ESP-IDF v5.3)
-- Hisilicon Hi3519 (cross-compiled Linux)
-- Ingenic T33 (cross-compiled Linux)
-- Further embedded targets in progress
+The pipeline is plain C with a thin platform layer (audio capture + inference
+backend), so porting to new targets is straightforward:
+
+- Espressif ESP32-S3 / ESP32-P4 (ESP-IDF)
+- Hisilicon Hi3519 / Hi3516 / Hi3559 (Linux)
+- Ingenic T31 / T32 / T33 / X2000 (Linux)
+- SigmaStar SSC series (Linux)
+- Rockchip RV1106 / RV1109 / RK3566 (Linux)
+- Allwinner V853 / R128 (Linux)
+- Generic Linux (ARM / x86) and RTOS targets
 
 ## Pipeline
 

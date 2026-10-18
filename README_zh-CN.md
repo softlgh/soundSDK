@@ -33,10 +33,16 @@ soundSDK 为嵌入式平台提供统一的"音频到事件"处理管道: 音频�
 
 ## 支持平台
 
-- ESP32-S3 (ESP-IDF v5.3)
-- 海思 Hi3519 (交叉编译 Linux)
-- 君正 T33 (交叉编译 Linux)
-- 更多嵌入式平台适配中
+整条管道为纯 C 实现, 平台差异仅在薄薄一层适配 (音频采集 + 推理后端),
+适配新平台非常简单:
+
+- 乐鑫 ESP32-S3 / ESP32-P4 (ESP-IDF)
+- 海思 Hi3519 / Hi3516 / Hi3559 (Linux)
+- 君正 T31 / T32 / T33 / X2000 (Linux)
+- 星宸 SigmaStar SSC 系列 (Linux)
+- 瑞芯微 RV1106 / RV1109 / RK3566 (Linux)
+- 全志 V853 / R128 (Linux)
+- 通用 Linux (ARM / x86) 与 RTOS 平台
 
 ## 处理流程
 
