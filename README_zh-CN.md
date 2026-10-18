@@ -116,6 +116,8 @@ _idf.bat -p COM4 flash
 允许商业使用, 但分发衍生作品时必须同样以 GPL-3.0 开源 — 不允许闭源商业分发。
 完整文本见 [LICENSE](LICENSE)。
 
+如需**闭源商业授权**, 请联系: 微信 **softlgh** / 邮箱 **3116009971@qq.com**。
+
 ## 第三方组件
 
 - tinycthread (zlib 协议)

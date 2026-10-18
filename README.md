@@ -123,6 +123,9 @@ Commercial use is permitted, but any distributed derivative work must also be
 released under GPL-3.0 — closed-source commercial distribution is not allowed.
 See [LICENSE](LICENSE) for the full text.
 
+Commercial licensing (closed-source use) is available upon request:
+WeChat **softlgh** / email **3116009971@qq.com**.
+
 ## Third-party components
 
 - tinycthread (zlib license)
