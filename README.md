@@ -2,24 +2,29 @@
 
 **On-device sound AI SDK for embedded platforms.**
 
-## Overview
+## About
 
-soundSDK provides a complete on-device audio-to-event pipeline for embedded
-platforms: audio capture, feature extraction, quantized model inference and
-event/alarm logic. The whole pipeline is designed to run fully offline on
-low-power MCUs.
+soundSDK brings a unified audio-to-event pipeline to embedded platforms: audio
+capture, feature extraction, quantized model inference and alarm logic — fully
+offline, real-time, on low-power hardware.
 
-## Goals
+The SDK covers **nine sound detection models**:
 
-- **Nine sound models** — infant cry detection and eight additional sound
-  classification models, unified under one inference and alarm framework.
-- **Multiple platforms** — ESP32-S3, Hisilicon Hi3519, Ingenic T33 and further
-  embedded targets; platform-specific audio capture and inference backends
-  behind a common interface.
-- **Real-time, fully offline** — no cloud dependency; detection latency and
-  compute are bounded for continuous 24/7 operation.
-- **Uniform API** — the same detection, alarm and event interface on every
-  platform, so applications port without changing business logic.
+| Model | Detects |
+|---|---|
+| cryDetect | infant crying |
+| snoreDetect | snoring |
+| barkDetect | dog barking |
+| catDetect | cat meowing |
+| glassDetect | glass breaking |
+| alarmDetect | alarm sounds |
+| screamDetect | human screaming |
+| knockDetect | knocking |
+| gunshotDetect | gunshots |
+
+**Platforms:** ESP32-S3, Hisilicon Hi3519, Ingenic T33 and further embedded
+targets — platform-specific audio capture and inference backends behind a common
+interface, one detection/alarm framework shared by all models.
 
 ## Repository layout
 
