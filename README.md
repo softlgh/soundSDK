@@ -115,6 +115,14 @@ _idf.bat -p COM4 flash
 - WeChat: **softlgh**
 - Email: **3116009971@qq.com**
 
+## License
+
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+Commercial use is permitted, but any distributed derivative work must also be
+released under GPL-3.0 — closed-source commercial distribution is not allowed.
+See [LICENSE](LICENSE) for the full text.
+
 ## Third-party components
 
 - tinycthread (zlib license)
