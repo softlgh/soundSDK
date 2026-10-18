@@ -2,24 +2,24 @@
 
 **On-device sound AI SDK for embedded platforms.**
 
-## About
+## Overview
 
-soundSDK is an on-device sound AI SDK for embedded platforms: audio capture,
-feature extraction, quantized model inference and alarm logic, running fully
-offline on low-power MCUs.
+soundSDK provides a complete on-device audio-to-event pipeline for embedded
+platforms: audio capture, feature extraction, quantized model inference and
+event/alarm logic. The whole pipeline is designed to run fully offline on
+low-power MCUs.
 
-The first model shipped in this repository is **real-time infant cry detection**
-on ESP32-S3:
+## Goals
 
-- I2S digital microphone → 10-second ring buffer → 5-second sliding window
-- Mel-spectrogram features (225×225) → esp-dl int8 quantized CNN
-- Per-frame cry probability → onset/offset alarm events
-- 1.54" TFT status UI (smiley face when quiet, animated crying face on detection)
-
-Performance: ~570 ms per inference for 1 second of audio (single core).
-
-The SDK is being extended to nine sound models across multiple embedded
-platforms (ESP32-S3, Hisilicon Hi3519, Ingenic T33, ...).
+- **Nine sound models** — infant cry detection and eight additional sound
+  classification models, unified under one inference and alarm framework.
+- **Multiple platforms** — ESP32-S3, Hisilicon Hi3519, Ingenic T33 and further
+  embedded targets; platform-specific audio capture and inference backends
+  behind a common interface.
+- **Real-time, fully offline** — no cloud dependency; detection latency and
+  compute are bounded for continuous 24/7 operation.
+- **Uniform API** — the same detection, alarm and event interface on every
+  platform, so applications port without changing business logic.
 
 ## Repository layout
 
