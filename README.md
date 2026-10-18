@@ -4,7 +4,7 @@
 
 **On-device sound AI SDK for embedded platforms - real-time, fully offline sound event detection (TinyML / edge AI).**
 
-**Online demo:** https://51tage.com/zh/demo?s=gitee
+**Online demo:** https://51tage.com/zh/demo?s=github
 
 ## Overview
 
