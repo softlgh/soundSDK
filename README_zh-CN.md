@@ -2,7 +2,7 @@
 
 **[English](README.md) | 中文版**
 
-**面向嵌入式平台的端侧声音 AI SDK —— 实时、完全离线的声音事件检测 (TinyML / 边缘 AI)。**
+**soundSDK —— 面向边缘设备的离线声音识别 SDK。实时、完全离线的声音事件检测 (TinyML / 边缘 AI)。**
 
 **在线测试:** https://51tage.com/zh/demo?s=github
 
