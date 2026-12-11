@@ -18,9 +18,7 @@ ESP32-S3 (ESP-IDF v5.3) driving a 1.54" LCD with live microphone input:
 |---|---|
 | <img src="docs/images/esp32s3-idle.jpg" width="360" alt="ESP32-S3 idle state"> | <img src="docs/images/esp32s3-cry-detected.jpg" width="360" alt="ESP32-S3 crying detected"> |
 
-<img src="docs/images/cryDetect-demo.webp" width="360" alt="ESP32-S3 cry detection demo (animated)">
-
-▶ **[Full video with sound (mp4, 1.5 MB)](docs/images/cryDetect-demo.mp4)**
+<a href="https://51tage.com/demo?s=github" target="_blank" rel="noopener">▶ <b>Try the live demo on 51tage.com ↗</b></a>
 
 📖 **Guides:** [https://51tage.com/blog](https://51tage.com/blog?s=github)
 

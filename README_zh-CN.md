@@ -18,9 +18,7 @@ ESP32-S3（ESP-IDF v5.3）+ 1.54 寸 LCD，实时麦克风输入：
 |---|---|
 | <img src="docs/images/esp32s3-idle.jpg" width="360" alt="待机状态"> | <img src="docs/images/esp32s3-cry-detected.jpg" width="360" alt="检测到哭声"> |
 
-<img src="docs/images/cryDetect-demo.webp" width="360" alt="ESP32-S3 哭声检测演示（动图）">
-
-▶ **[完整视频（mp4 含声音，1.5MB）](docs/images/cryDetect-demo.mp4)**
+<a href="https://51tage.com/demo?s=github" target="_blank" rel="noopener">▶ <b>打开 51tage.com 在线演示 ↗</b></a>
 
 📖 **指南文章：** [https://51tage.com/blog](https://51tage.com/blog?s=github)
 
