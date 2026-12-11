@@ -1,10 +1,26 @@
 # soundSDK
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+![Platform: ESP32-S3](https://img.shields.io/badge/Platform-ESP32--S3-red.svg)
+![ESP-IDF v5.3](https://img.shields.io/badge/ESP--IDF-v5.3-green.svg)
+
 **[中文版](README_zh-CN.md) | English**
 
 **soundSDK — Offline Sound Recognition SDK for Edge Devices. Real-time, fully offline sound event detection (TinyML / edge AI).**
 
-**Online demo:** https://51tage.com/zh/demo?s=github
+**Online demo:** [https://51tage.com/demo](https://51tage.com/demo?s=github)
+
+## Demo
+
+ESP32-S3 (ESP-IDF v5.3) driving a 1.54" LCD with live microphone input:
+
+| Idle - no crying (score 0.00) | Crying detected (score 0.96) |
+|---|---|
+| <img src="docs/images/esp32s3-idle.jpg" width="360" alt="ESP32-S3 idle state"> | <img src="docs/images/esp32s3-cry-detected.jpg" width="360" alt="ESP32-S3 crying detected"> |
+
+▶ **[Watch the 9-second demo video](docs/images/cryDetect-demo.mp4)** (mp4 with sound, 1.5 MB)
+
+📖 **Guides:** [https://51tage.com/blog](https://51tage.com/blog?s=github)
 
 ## Overview
 
@@ -38,17 +54,26 @@ The SDK covers **nine sound detection models**:
 
 ## Models
 
-| Model | Detects | Positive label |
-|---|---|---|
-| cryDetect | infant crying | cry |
-| snoreDetect | snoring | snoring |
-| barkDetect | dog barking | barking |
-| catDetect | cat meowing | cat |
-| glassDetect | glass breaking | glass_break |
-| alarmDetect | alarm sounds | alarm |
-| screamDetect | human screaming | scream |
-| knockDetect | knocking | knock |
-| gunshotDetect | gunshots | gunshot |
+| Model | Detects | Positive label | Accuracy |
+|---|---|---|---|
+| cryDetect | infant crying | cry | 97.2% |
+| snoreDetect | snoring | snoring | 96.5% |
+| barkDetect | dog barking | barking | 96.0% |
+| catDetect | cat meowing | cat | 95.5% |
+| glassDetect | glass breaking | glass_break | 96.5% |
+| alarmDetect | alarm sounds | alarm | 96.0% |
+| screamDetect | human screaming | scream | 95.5% |
+| knockDetect | knocking | knock | 95.0% |
+| gunshotDetect | gunshots | gunshot | 95.8% |
+
+Model size: **0.2–1 MB** (int8 quantized). Accuracy figures are from our internal test set.
+
+## Use cases
+
+- **Smart security & NVR** - glass break, gunshot and alarm detection for cameras and recorders
+- **Baby monitoring** - infant cry alerts for baby monitors and in-car child presence detection
+- **Elderly care** - scream / help-call detection for senior living safety
+- **School safety** - abnormal sound alerts (scream, gunshot) for campus monitoring
 
 ## Platforms
 
@@ -117,6 +142,26 @@ _idf.bat -p COM4 flash
   when crying is detected.
 - WAV file mode: `main.c` is a file-input demo.
 
+Minimal integration - feed 16 kHz mono PCM in any chunk size:
+
+```c
+#include "cry_detect.h"
+
+static void on_onset(float t, void *u) { printf("CRY START @ %.2fs\n", t); }
+static void on_offset(const cry_detect_event_t *ev, void *u) {
+    printf("CRY END %.2f-%.2fs (conf %.2f)\n",
+           ev->start_time, ev->end_time, ev->confidence);
+}
+
+cry_detect_t *d = cry_detect_create(NULL, NULL, NULL, NULL); /* default engine/model/alarm */
+cry_detect_set_listener(d, NULL, on_onset, on_offset, NULL);
+cry_detect_start(d);
+/* your audio source: mic / wav / network stream */
+cry_detect_feed(d, pcm, num_samples);   /* const int16_t *, int num_samples */
+cry_detect_stop(d);
+cry_detect_destroy(d);
+```
+
 ## FAQ
 
 **What is soundSDK?**
@@ -140,7 +185,7 @@ licensing is available upon request.
 ## Contact
 
 - WeChat: **softlgh**
-- Email: **3116009971@qq.com**
+- Email: **tage-tech@qq.com**
 
 ## License
 
@@ -157,3 +202,7 @@ see [Contact](#contact).
 
 - tinycthread (zlib license)
 - esp-dl (Apache-2.0, managed via idf_component.yml)
+
+---
+
+If soundSDK helps you, please ⭐ star this repo - it helps others find it.
